@@ -1,0 +1,15 @@
+name: Promote to prod
+
+# The approval gate: run it from the Actions tab. Moving master to develop's
+# HEAD is what triggers the prod deploy. There is no stg stage for this site.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  promote:
+    uses: bmartins95/aws-shared-pipeline/.github/workflows/move-branch.yml@master
+    with:
+      source_branch: develop
+      target_branch: master
+    secrets: inherit

@@ -1,0 +1,21 @@
+name: Rollback prod
+
+# Repoints master at an earlier commit, which redeploys it. Find the sha in a
+# previous successful "Deploy prod" run. Afterwards master is behind develop;
+# fix develop before promoting again.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit to roll back to (full or short sha)
+        required: true
+        type: string
+
+jobs:
+  rollback:
+    uses: bmartins95/aws-shared-pipeline/.github/workflows/move-branch.yml@master
+    with:
+      target_branch: master
+      sha: ${{ inputs.sha }}
+    secrets: inherit
