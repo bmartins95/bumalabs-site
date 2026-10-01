@@ -104,13 +104,13 @@
       "lang": "Idioma",
       "eyebrow": "Estúdio independente de software",
       "title": "Criamos produtos que fazem uma coisa muito bem.",
-      "body": "A Buma Labs projeta, constrói e mantém seus próprios softwares. Nosso primeiro produto é o Datum: toda a sua carteira cripto, num lugar só e claro.",
+      "body": "A Buma Labs projeta, desenvolve e mantém seus próprios softwares. Nosso primeiro produto é o Datum: toda a sua carteira cripto em um só lugar, com clareza.",
       "cta_projects": "Ver projetos",
       "cta_contact": "Contato",
       "about_title": "Uma ideia de cada vez.",
       "about_body": "Partimos de um problema do dia a dia e construímos um produto focado em resolvê-lo. Cada projeto tem nome próprio, identidade própria e toda a nossa atenção.",
       "proj_title": "O que já construímos",
-      "kind": "Rastreador de portfólio cripto",
+      "kind": "Rastreador de carteira cripto",
       "desc": "Registre operações à mão ou conecte suas carteiras. O Datum mostra seus ativos, lucro e prejuízo e o histórico completo de cada operação.",
       "f": [
         [
@@ -148,13 +148,13 @@
       "lang": "Idioma",
       "eyebrow": "Estudio independiente de software",
       "title": "Creamos productos que hacen una sola cosa, y bien.",
-      "body": "Buma Labs diseña, construye y mantiene su propio software. Nuestro primer producto es Datum: todo tu portafolio cripto, en un solo lugar claro.",
+      "body": "Buma Labs diseña, construye y mantiene su propio software. Nuestro primer producto es Datum: toda tu cartera cripto en un solo lugar, con claridad.",
       "cta_projects": "Ver proyectos",
       "cta_contact": "Contacto",
       "about_title": "Una idea a la vez.",
       "about_body": "Partimos de un problema cotidiano y construimos un producto enfocado en resolverlo. Cada proyecto tiene su propio nombre, su propia identidad y toda nuestra atención.",
       "proj_title": "Lo que hemos construido",
-      "kind": "Seguimiento de portafolio cripto",
+      "kind": "Seguimiento de cartera cripto",
       "desc": "Registra operaciones a mano o conecta tus billeteras. Datum muestra tus activos, ganancias y pérdidas, y el historial completo de cada operación.",
       "f": [
         [
@@ -162,7 +162,7 @@
           "Activos y totales"
         ],
         [
-          "Ganancias",
+          "Ganancia",
           "Ganancias y pérdidas, rendimiento y valor en el tiempo"
         ],
         [
@@ -191,8 +191,8 @@
       "nav_contact": "Contact",
       "lang": "Langue",
       "eyebrow": "Studio logiciel indépendant",
-      "title": "Nous créons des produits qui font une chose, et bien.",
-      "body": "Buma Labs conçoit, développe et fait vivre ses propres logiciels. Notre premier produit est Datum : tout votre portefeuille crypto, au même endroit, clairement.",
+      "title": "Nous créons des produits qui font une chose, et la font bien.",
+      "body": "Buma Labs conçoit, développe et fait vivre ses propres logiciels. Notre premier produit est Datum : tout votre portefeuille crypto, réuni clairement en un seul endroit.",
       "cta_projects": "Voir les projets",
       "cta_contact": "Contact",
       "about_title": "Une idée à la fois.",
@@ -206,7 +206,7 @@
           "Avoirs et totaux"
         ],
         [
-          "Profits",
+          "Bénéfice",
           "Plus/moins-values, rendement et valeur dans le temps"
         ],
         [
@@ -246,7 +246,7 @@
       "desc": "Erfassen Sie Transaktionen manuell oder verbinden Sie Ihre Wallets. Datum zeigt Ihre Bestände, Gewinne und Verluste sowie die vollständige Historie jeder Transaktion.",
       "f": [
         [
-          "Wallet",
+          "Portfolio",
           "Bestände und Gesamtwerte"
         ],
         [
@@ -390,7 +390,7 @@
           "すべての操作を時系列で"
         ],
         [
-          "接続",
+          "連携",
           "複数チェーンで同期したウォレット"
         ]
       ],
