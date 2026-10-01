@@ -5,10 +5,11 @@ import DatumCard from "./DatumCard.astro";
 import DatumTile from "./DatumTile.astro";
 
 interface Props {
+  locale: string;
   t: Strings;
 }
 
-const { t } = Astro.props;
+const { locale, t } = Astro.props;
 
 // Each project brings its own tile and card.
 const RENDERERS = {
@@ -30,7 +31,7 @@ const RENDERERS = {
           return (
             <li class="item">
               <Tile label={project.index} variant="project" class="item-tile" />
-              <Card project={project} t={t} />
+              <Card project={project} locale={locale} t={t} />
             </li>
           );
         })

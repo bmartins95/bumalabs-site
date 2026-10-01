@@ -1,30 +1,38 @@
 ---
 // Datum's project card. It always uses Datum's own dark tokens and type,
 // in both site themes. No prices, plans or app-store badges, on purpose.
+import type { ImageMetadata, ImageOutputFormat } from "astro";
+import { Picture } from "astro:assets";
 import type { Strings } from "../i18n";
 import { DATUM_CHAINS, type Project } from "../data/projects";
 import Icon, { type IconName } from "./Icon.astro";
 
 interface Props {
   project: Project;
+  locale: string;
   t: Strings;
 }
 
-const { project, t } = Astro.props;
+const { project, locale, t } = Astro.props;
 const titleId = `project-${project.slug}`;
 const FEATURE_ICONS: IconName[] = ["wallet", "trending-up", "receipt", "plug-connected"];
 const [wallet, profit, history, connections] = t.f.map(([name]) => `Datum — ${name}`);
 
-// Placeholders until the real screenshots land (phase 5).
-const desktopShots = [
-  { alt: wallet, label: "desktop 16:10 · wallet", cls: "d1" },
-  { alt: profit, label: "desktop 16:10 · profit" },
-  { alt: history, label: "desktop 16:10 · history" },
-];
-const phoneShots = [
-  { alt: wallet, label: "phone · wallet" },
-  { alt: connections, label: "phone · connections" },
-];
+// Screenshots of Datum itself in this page's language, with a fictional
+// account (tools/datum-screenshots regenerates them).
+const SCREENSHOTS = import.meta.glob<{ default: ImageMetadata }>("../assets/screenshots/*/*.webp", { eager: true });
+function shot(name: string): ImageMetadata {
+  const image = SCREENSHOTS[`../assets/screenshots/${locale}/${name}.webp`];
+  if (!image) throw new Error(`Missing Datum screenshot ${locale}/${name}`);
+  return image.default;
+}
+
+// Rendered widths: a wide desktop shot is ~560px, a row-2 one ~420px, a phone
+// ~150px; below 900px they span the card (or half of it).
+const DESKTOP = { widths: [480, 720, 1080, 1600], sizes: "(min-width: 900px) 560px, (min-width: 560px) 70vw, 100vw" };
+const DESKTOP_ROW2 = { widths: [480, 720, 1080], sizes: "(min-width: 900px) 420px, (min-width: 560px) 45vw, 100vw" };
+const PHONE = { widths: [200, 400, 780], sizes: "(min-width: 900px) 160px, 45vw" };
+const FORMATS: { formats: ImageOutputFormat[]; fallbackFormat: ImageOutputFormat } = { formats: ["avif", "webp"], fallbackFormat: "webp" };
 ---
 
 <article class="card" aria-labelledby={titleId}>
@@ -55,24 +63,12 @@ const phoneShots = [
   <p class="desc">{t.desc}</p>
 
   <div class="shots" role="group" aria-label={t.shots}>
-    <div class:list={["shot", "desktop", desktopShots[0].cls]} role="img" aria-label={desktopShots[0].alt}>
-      <span class="shot-label ltr">{desktopShots[0].label}</span>
-    </div>
-    {
-      phoneShots.map((shot) => (
-        <div class="shot phone" role="img" aria-label={shot.alt}>
-          <span class="shot-label ltr">{shot.label}</span>
-        </div>
-      ))
-    }
+    <div class="shot desktop d1"><Picture src={shot("desktop-wallet")} alt={wallet} {...FORMATS} {...DESKTOP} /></div>
+    <div class="shot phone"><Picture src={shot("phone-wallet")} alt={wallet} {...FORMATS} {...PHONE} /></div>
+    <div class="shot phone"><Picture src={shot("phone-connections")} alt={connections} {...FORMATS} {...PHONE} /></div>
     <div class="row2">
-      {
-        desktopShots.slice(1).map((shot) => (
-          <div class="shot desktop" role="img" aria-label={shot.alt}>
-            <span class="shot-label ltr">{shot.label}</span>
-          </div>
-        ))
-      }
+      <div class="shot desktop"><Picture src={shot("desktop-profit")} alt={profit} {...FORMATS} {...DESKTOP_ROW2} /></div>
+      <div class="shot desktop"><Picture src={shot("desktop-history")} alt={history} {...FORMATS} {...DESKTOP_ROW2} /></div>
     </div>
   </div>
 
@@ -224,36 +220,25 @@ const phoneShots = [
   }
 
   .shot {
-    display: flex;
-    align-items: flex-end;
+    overflow: hidden;
     border: 1px solid var(--datum-line);
-    background: repeating-linear-gradient(135deg, #1b1b1e 0 10px, #202024 10px 20px);
+    background: var(--datum-surf);
+  }
+
+  .shot :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .desktop {
     aspect-ratio: 16 / 10;
-    padding: 12px;
     border-radius: 10px;
   }
 
   .phone {
     aspect-ratio: 9 / 19.5;
-    padding: 10px;
     border-radius: 18px;
-  }
-
-  .shot-label {
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--datum-bg);
-    color: var(--datum-muted);
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-
-  .phone .shot-label {
-    padding: 3px 7px;
-    font-size: 11px;
   }
 
   .features {

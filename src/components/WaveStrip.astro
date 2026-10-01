@@ -3,7 +3,9 @@
 // Each row alternates "down" tiles (colour A on top, with a half-disc of A
 // hanging into B) and "up" tiles (the mirror image); each row starts one tile
 // later than the one above and swaps A/B. One SVG pattern per colour pair
-// replaces the prototype's 144 divs and renders identically.
+// replaces the prototype's 144 divs and renders identically. Each half-disc is
+// a full circle whose top (or bottom) half hides in the same-colour half-tile,
+// so there is no straight antialiased edge to leave a hairline at the seam.
 const T = 48;
 ---
 
@@ -18,10 +20,10 @@ const T = 48;
           <pattern id={id} width={T * 2} height={T} patternUnits="userSpaceOnUse" patternTransform={`translate(${shift} 0)`}>
             <rect class={b} width={T} height={T} />
             <rect class={a} width={T} height={T / 2} />
-            <path class={a} d={`M0 ${T / 2} A${T / 2} ${T / 2} 0 0 0 ${T} ${T / 2} Z`} />
+            <circle class={a} cx={T / 2} cy={T / 2} r={T / 2} />
             <rect class={a} x={T} width={T} height={T} />
             <rect class={b} x={T} y={T / 2} width={T} height={T / 2} />
-            <path class={b} d={`M${T} ${T / 2} A${T / 2} ${T / 2} 0 0 1 ${T * 2} ${T / 2} Z`} />
+            <circle class={b} cx={T * 1.5} cy={T / 2} r={T / 2} />
           </pattern>
         ))
       }
@@ -36,6 +38,11 @@ const T = 48;
   .waves {
     border-top: 2px solid var(--rule);
     overflow: hidden;
+  }
+
+  /* Hard edges, or antialiasing leaves hairlines where pattern tiles meet. */
+  rect {
+    shape-rendering: crispEdges;
   }
 
   .ink {
