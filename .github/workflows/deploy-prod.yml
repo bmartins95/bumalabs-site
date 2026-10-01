@@ -1,0 +1,35 @@
+name: Deploy prod
+
+# Triggered by a push to master, which only the Promote workflow does.
+
+on:
+  push:
+    branches: [master]
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  register-prod:
+    name: Register prod
+    needs: test
+    uses: bmartins95/aws-shared-pipeline/.github/workflows/register-infra.yml@master
+    with:
+      app_name: bumalabs-site
+      stage: prod
+    secrets: inherit
+
+  deploy-prod:
+    name: Deploy prod
+    needs: register-prod
+    uses: bmartins95/aws-shared-pipeline/.github/workflows/deploy-stage.yml@master
+    with:
+      app_name: bumalabs-site
+      stage: prod
+      stack: node
+      node_version: "22"
+    secrets: inherit

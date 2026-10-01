@@ -1,0 +1,35 @@
+name: Deploy dev
+
+# Runs automatically on every push to develop.
+
+on:
+  push:
+    branches: [develop]
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  register-dev:
+    name: Register dev
+    needs: test
+    uses: bmartins95/aws-shared-pipeline/.github/workflows/register-infra.yml@master
+    with:
+      app_name: bumalabs-site
+      stage: dev
+    secrets: inherit
+
+  deploy-dev:
+    name: Deploy dev
+    needs: register-dev
+    uses: bmartins95/aws-shared-pipeline/.github/workflows/deploy-stage.yml@master
+    with:
+      app_name: bumalabs-site
+      stage: dev
+      stack: node
+      node_version: "22"
+    secrets: inherit
