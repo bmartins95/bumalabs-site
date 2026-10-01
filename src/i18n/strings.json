@@ -1,0 +1,496 @@
+{
+  "languages": [
+    {
+      "code": "en",
+      "nativeName": "English",
+      "dir": "ltr"
+    },
+    {
+      "code": "pt-BR",
+      "nativeName": "Português (Brasil)",
+      "dir": "ltr"
+    },
+    {
+      "code": "es",
+      "nativeName": "Español",
+      "dir": "ltr"
+    },
+    {
+      "code": "fr",
+      "nativeName": "Français",
+      "dir": "ltr"
+    },
+    {
+      "code": "de",
+      "nativeName": "Deutsch",
+      "dir": "ltr"
+    },
+    {
+      "code": "ru",
+      "nativeName": "Русский",
+      "dir": "ltr"
+    },
+    {
+      "code": "zh-CN",
+      "nativeName": "简体中文",
+      "dir": "ltr"
+    },
+    {
+      "code": "ja",
+      "nativeName": "日本語",
+      "dir": "ltr"
+    },
+    {
+      "code": "hi",
+      "nativeName": "हिन्दी",
+      "dir": "ltr"
+    },
+    {
+      "code": "ar",
+      "nativeName": "العربية",
+      "dir": "rtl"
+    }
+  ],
+  "strings": {
+    "en": {
+      "skip": "Skip to content",
+      "nav_about": "About",
+      "nav_projects": "Projects",
+      "nav_contact": "Contact",
+      "lang": "Language",
+      "eyebrow": "Independent software studio",
+      "title": "We build products that do one job well.",
+      "body": "Buma Labs designs, builds and runs its own software. Our first product is Datum: your whole crypto portfolio, in one clear place.",
+      "cta_projects": "See projects",
+      "cta_contact": "Contact",
+      "about_title": "One idea at a time.",
+      "about_body": "We start from an everyday problem and build a focused product around it. Each project gets its own name, its own identity and our full attention.",
+      "proj_title": "What we've built so far",
+      "kind": "Crypto portfolio tracker",
+      "desc": "Log trades by hand or connect your wallets. Datum shows your holdings, profit and loss, and the full history of every operation.",
+      "f": [
+        [
+          "Wallet",
+          "Holdings and totals"
+        ],
+        [
+          "Profit",
+          "P&L, return and value over time"
+        ],
+        [
+          "History",
+          "Every operation, in order"
+        ],
+        [
+          "Connections",
+          "Wallets synced across chains"
+        ]
+      ],
+      "chains": "Supported chains",
+      "platforms": "Web app for desktop and phone. Install it from the browser on iPhone and Android.",
+      "avail": "Available in Brazil and selected countries, in 10 languages.",
+      "open": "Open Datum",
+      "live": "Live",
+      "shots": "Datum screenshots",
+      "contact_title": "Write to us.",
+      "contact_body": "Questions, feedback or ideas. Bruno reads every message.",
+      "proj_note": "Datum is the first. More are on the way."
+    },
+    "pt-BR": {
+      "skip": "Pular para o conteúdo",
+      "nav_about": "Sobre",
+      "nav_projects": "Projetos",
+      "nav_contact": "Contato",
+      "lang": "Idioma",
+      "eyebrow": "Estúdio independente de software",
+      "title": "Criamos produtos que fazem uma coisa muito bem.",
+      "body": "A Buma Labs projeta, constrói e mantém seus próprios softwares. Nosso primeiro produto é o Datum: toda a sua carteira cripto, num lugar só e claro.",
+      "cta_projects": "Ver projetos",
+      "cta_contact": "Contato",
+      "about_title": "Uma ideia de cada vez.",
+      "about_body": "Partimos de um problema do dia a dia e construímos um produto focado em resolvê-lo. Cada projeto tem nome próprio, identidade própria e toda a nossa atenção.",
+      "proj_title": "O que já construímos",
+      "kind": "Rastreador de portfólio cripto",
+      "desc": "Registre operações à mão ou conecte suas carteiras. O Datum mostra seus ativos, lucro e prejuízo e o histórico completo de cada operação.",
+      "f": [
+        [
+          "Carteira",
+          "Ativos e totais"
+        ],
+        [
+          "Lucro",
+          "Lucro/prejuízo, retorno e valor ao longo do tempo"
+        ],
+        [
+          "Histórico",
+          "Todas as operações, em ordem"
+        ],
+        [
+          "Conexões",
+          "Carteiras sincronizadas entre redes"
+        ]
+      ],
+      "chains": "Redes suportadas",
+      "platforms": "App web para computador e celular. Instale pelo navegador no iPhone e no Android.",
+      "avail": "Disponível no Brasil e em países selecionados, em 10 idiomas.",
+      "open": "Abrir o Datum",
+      "live": "No ar",
+      "shots": "Capturas de tela do Datum",
+      "contact_title": "Escreva para nós.",
+      "contact_body": "Dúvidas, sugestões ou ideias. O Bruno lê todas as mensagens.",
+      "proj_note": "O Datum é o primeiro. Outros estão a caminho."
+    },
+    "es": {
+      "skip": "Saltar al contenido",
+      "nav_about": "Acerca de",
+      "nav_projects": "Proyectos",
+      "nav_contact": "Contacto",
+      "lang": "Idioma",
+      "eyebrow": "Estudio independiente de software",
+      "title": "Creamos productos que hacen una sola cosa, y bien.",
+      "body": "Buma Labs diseña, construye y mantiene su propio software. Nuestro primer producto es Datum: todo tu portafolio cripto, en un solo lugar claro.",
+      "cta_projects": "Ver proyectos",
+      "cta_contact": "Contacto",
+      "about_title": "Una idea a la vez.",
+      "about_body": "Partimos de un problema cotidiano y construimos un producto enfocado en resolverlo. Cada proyecto tiene su propio nombre, su propia identidad y toda nuestra atención.",
+      "proj_title": "Lo que hemos construido",
+      "kind": "Seguimiento de portafolio cripto",
+      "desc": "Registra operaciones a mano o conecta tus billeteras. Datum muestra tus activos, ganancias y pérdidas, y el historial completo de cada operación.",
+      "f": [
+        [
+          "Cartera",
+          "Activos y totales"
+        ],
+        [
+          "Ganancias",
+          "Ganancias y pérdidas, rendimiento y valor en el tiempo"
+        ],
+        [
+          "Historial",
+          "Cada operación, en orden"
+        ],
+        [
+          "Conexiones",
+          "Billeteras sincronizadas entre redes"
+        ]
+      ],
+      "chains": "Redes compatibles",
+      "platforms": "App web para ordenador y móvil. Instálala desde el navegador en iPhone y Android.",
+      "avail": "Disponible en Brasil y países seleccionados, en 10 idiomas.",
+      "open": "Abrir Datum",
+      "live": "Activo",
+      "shots": "Capturas de pantalla de Datum",
+      "contact_title": "Escríbenos.",
+      "contact_body": "Preguntas, comentarios o ideas. Bruno lee cada mensaje.",
+      "proj_note": "Datum es el primero. Vienen más."
+    },
+    "fr": {
+      "skip": "Aller au contenu",
+      "nav_about": "À propos",
+      "nav_projects": "Projets",
+      "nav_contact": "Contact",
+      "lang": "Langue",
+      "eyebrow": "Studio logiciel indépendant",
+      "title": "Nous créons des produits qui font une chose, et bien.",
+      "body": "Buma Labs conçoit, développe et fait vivre ses propres logiciels. Notre premier produit est Datum : tout votre portefeuille crypto, au même endroit, clairement.",
+      "cta_projects": "Voir les projets",
+      "cta_contact": "Contact",
+      "about_title": "Une idée à la fois.",
+      "about_body": "Nous partons d'un problème du quotidien et construisons un produit ciblé pour le résoudre. Chaque projet a son propre nom, sa propre identité et toute notre attention.",
+      "proj_title": "Ce que nous avons construit",
+      "kind": "Suivi de portefeuille crypto",
+      "desc": "Saisissez vos opérations à la main ou connectez vos portefeuilles. Datum affiche vos avoirs, vos plus et moins-values et l'historique complet de chaque opération.",
+      "f": [
+        [
+          "Portefeuille",
+          "Avoirs et totaux"
+        ],
+        [
+          "Profits",
+          "Plus/moins-values, rendement et valeur dans le temps"
+        ],
+        [
+          "Historique",
+          "Chaque opération, dans l'ordre"
+        ],
+        [
+          "Connexions",
+          "Portefeuilles synchronisés sur plusieurs réseaux"
+        ]
+      ],
+      "chains": "Réseaux pris en charge",
+      "platforms": "Application web pour ordinateur et téléphone. Installez-la depuis le navigateur sur iPhone et Android.",
+      "avail": "Disponible au Brésil et dans certains pays, en 10 langues.",
+      "open": "Ouvrir Datum",
+      "live": "En ligne",
+      "shots": "Captures d'écran de Datum",
+      "contact_title": "Écrivez-nous.",
+      "contact_body": "Questions, retours ou idées. Bruno lit chaque message.",
+      "proj_note": "Datum est le premier. D'autres suivront."
+    },
+    "de": {
+      "skip": "Zum Inhalt springen",
+      "nav_about": "Über uns",
+      "nav_projects": "Projekte",
+      "nav_contact": "Kontakt",
+      "lang": "Sprache",
+      "eyebrow": "Unabhängiges Softwarestudio",
+      "title": "Wir bauen Produkte, die eine Sache richtig gut machen.",
+      "body": "Buma Labs gestaltet, entwickelt und betreibt eigene Software. Unser erstes Produkt ist Datum: Ihr gesamtes Krypto-Portfolio, übersichtlich an einem Ort.",
+      "cta_projects": "Projekte ansehen",
+      "cta_contact": "Kontakt",
+      "about_title": "Eine Idee nach der anderen.",
+      "about_body": "Wir beginnen mit einem alltäglichen Problem und bauen ein fokussiertes Produkt, das es löst. Jedes Projekt bekommt einen eigenen Namen, eine eigene Identität und unsere volle Aufmerksamkeit.",
+      "proj_title": "Was wir bisher gebaut haben",
+      "kind": "Krypto-Portfolio-Tracker",
+      "desc": "Erfassen Sie Transaktionen manuell oder verbinden Sie Ihre Wallets. Datum zeigt Ihre Bestände, Gewinne und Verluste sowie die vollständige Historie jeder Transaktion.",
+      "f": [
+        [
+          "Wallet",
+          "Bestände und Gesamtwerte"
+        ],
+        [
+          "Gewinn",
+          "Gewinn/Verlust, Rendite und Wertentwicklung"
+        ],
+        [
+          "Verlauf",
+          "Jede Transaktion, chronologisch"
+        ],
+        [
+          "Verbindungen",
+          "Synchronisierte Wallets über mehrere Blockchains"
+        ]
+      ],
+      "chains": "Unterstützte Blockchains",
+      "platforms": "Web-App für Desktop und Smartphone. Installation direkt über den Browser auf iPhone und Android.",
+      "avail": "Verfügbar in Brasilien und ausgewählten Ländern, in 10 Sprachen.",
+      "open": "Datum öffnen",
+      "live": "Verfügbar",
+      "shots": "Screenshots von Datum",
+      "contact_title": "Schreiben Sie uns.",
+      "contact_body": "Fragen, Feedback oder Ideen. Bruno liest jede Nachricht.",
+      "proj_note": "Datum ist das erste. Weitere folgen."
+    },
+    "ru": {
+      "skip": "Перейти к содержимому",
+      "nav_about": "О студии",
+      "nav_projects": "Проекты",
+      "nav_contact": "Контакты",
+      "lang": "Язык",
+      "eyebrow": "Независимая студия программного обеспечения",
+      "title": "Мы делаем продукты, которые хорошо решают одну задачу.",
+      "body": "Buma Labs проектирует, разрабатывает и поддерживает собственные программы. Наш первый продукт — Datum: весь ваш криптопортфель в одном понятном месте.",
+      "cta_projects": "Смотреть проекты",
+      "cta_contact": "Связаться",
+      "about_title": "По одной идее за раз.",
+      "about_body": "Мы начинаем с повседневной проблемы и строим вокруг неё продуманный продукт. У каждого проекта своё имя, свой облик и всё наше внимание.",
+      "proj_title": "Что мы уже создали",
+      "kind": "Трекер криптопортфеля",
+      "desc": "Вносите сделки вручную или подключите кошельки. Datum показывает активы, прибыль и убытки, а также полную историю всех операций.",
+      "f": [
+        [
+          "Кошелёк",
+          "Активы и итоги"
+        ],
+        [
+          "Прибыль",
+          "Прибыль и убыток, доходность, динамика стоимости"
+        ],
+        [
+          "История",
+          "Все операции по порядку"
+        ],
+        [
+          "Подключения",
+          "Кошельки, синхронизированные в разных сетях"
+        ]
+      ],
+      "chains": "Поддерживаемые сети",
+      "platforms": "Веб-приложение для компьютера и телефона. Устанавливается из браузера на iPhone и Android.",
+      "avail": "Доступно в Бразилии и ряде других стран, на 10 языках.",
+      "open": "Открыть Datum",
+      "live": "Работает",
+      "shots": "Скриншоты Datum",
+      "contact_title": "Напишите нам.",
+      "contact_body": "Вопросы, отзывы или идеи. Бруно читает каждое письмо.",
+      "proj_note": "Datum — первый. Скоро будут и другие."
+    },
+    "zh-CN": {
+      "skip": "跳到主要内容",
+      "nav_about": "关于",
+      "nav_projects": "项目",
+      "nav_contact": "联系",
+      "lang": "语言",
+      "eyebrow": "独立软件工作室",
+      "title": "我们打造专注做好一件事的产品。",
+      "body": "Buma Labs 设计、开发并运营自己的软件。我们的第一款产品是 Datum：你的全部加密资产，清晰地集中在一处。",
+      "cta_projects": "查看项目",
+      "cta_contact": "联系我们",
+      "about_title": "一次一个想法。",
+      "about_body": "我们从日常问题出发，围绕它打造专注的产品。每个项目都有自己的名字、自己的形象，以及我们全部的投入。",
+      "proj_title": "我们已经做出的产品",
+      "kind": "加密资产组合追踪工具",
+      "desc": "手动记录交易，或连接你的钱包。Datum 展示你的持仓、盈亏以及每一笔操作的完整历史。",
+      "f": [
+        [
+          "钱包",
+          "持仓与总额"
+        ],
+        [
+          "收益",
+          "盈亏、回报率与价值走势"
+        ],
+        [
+          "历史",
+          "按顺序列出所有操作"
+        ],
+        [
+          "连接",
+          "跨链同步的钱包"
+        ]
+      ],
+      "chains": "支持的区块链",
+      "platforms": "适用于电脑和手机的网页应用。可在 iPhone 和 Android 上通过浏览器安装。",
+      "avail": "已在巴西及部分国家和地区上线，支持 10 种语言。",
+      "open": "打开 Datum",
+      "live": "已上线",
+      "shots": "Datum 截图",
+      "contact_title": "给我们写信。",
+      "contact_body": "问题、反馈或想法都欢迎。Bruno 会阅读每一封邮件。",
+      "proj_note": "Datum 是第一款，更多产品正在路上。"
+    },
+    "ja": {
+      "skip": "本文へスキップ",
+      "nav_about": "概要",
+      "nav_projects": "プロジェクト",
+      "nav_contact": "お問い合わせ",
+      "lang": "言語",
+      "eyebrow": "独立系ソフトウェアスタジオ",
+      "title": "ひとつのことを、きちんとこなすプロダクトを。",
+      "body": "Buma Labs は自社のソフトウェアを設計・開発・運営しています。最初のプロダクトは Datum。暗号資産ポートフォリオのすべてを、ひとつの場所でわかりやすく。",
+      "cta_projects": "プロジェクトを見る",
+      "cta_contact": "お問い合わせ",
+      "about_title": "ひとつずつ、着実に。",
+      "about_body": "日常の課題から出発し、それを解決するための焦点の定まったプロダクトをつくります。プロジェクトごとに名前とアイデンティティを持ち、私たちが全力で取り組みます。",
+      "proj_title": "これまでにつくったもの",
+      "kind": "暗号資産ポートフォリオトラッカー",
+      "desc": "取引を手動で記録するか、ウォレットを接続。Datum が保有資産、損益、すべての操作履歴を表示します。",
+      "f": [
+        [
+          "ウォレット",
+          "保有資産と合計"
+        ],
+        [
+          "損益",
+          "損益、リターン、評価額の推移"
+        ],
+        [
+          "履歴",
+          "すべての操作を時系列で"
+        ],
+        [
+          "接続",
+          "複数チェーンで同期したウォレット"
+        ]
+      ],
+      "chains": "対応チェーン",
+      "platforms": "パソコンとスマートフォン向けのウェブアプリ。iPhone と Android ではブラウザからインストールできます。",
+      "avail": "ブラジルおよび一部の国で、10 言語に対応して提供中。",
+      "open": "Datum を開く",
+      "live": "公開中",
+      "shots": "Datum のスクリーンショット",
+      "contact_title": "ご連絡はこちらへ。",
+      "contact_body": "ご質問、ご意見、アイデアなど。Bruno がすべてのメッセージに目を通します。",
+      "proj_note": "Datum が最初のひとつ。次も準備中です。"
+    },
+    "hi": {
+      "skip": "मुख्य सामग्री पर जाएँ",
+      "nav_about": "परिचय",
+      "nav_projects": "प्रोजेक्ट",
+      "nav_contact": "संपर्क",
+      "lang": "भाषा",
+      "eyebrow": "स्वतंत्र सॉफ़्टवेयर स्टूडियो",
+      "title": "हम ऐसे प्रोडक्ट बनाते हैं जो एक काम अच्छी तरह करते हैं।",
+      "body": "Buma Labs अपने सॉफ़्टवेयर खुद डिज़ाइन करता है, बनाता है और चलाता है। हमारा पहला प्रोडक्ट Datum है: आपका पूरा क्रिप्टो पोर्टफ़ोलियो, एक साफ़ जगह पर।",
+      "cta_projects": "प्रोजेक्ट देखें",
+      "cta_contact": "संपर्क करें",
+      "about_title": "एक समय में एक विचार।",
+      "about_body": "हम रोज़मर्रा की किसी समस्या से शुरू करते हैं और उसके लिए एक केंद्रित प्रोडक्ट बनाते हैं। हर प्रोजेक्ट का अपना नाम, अपनी पहचान और हमारा पूरा ध्यान होता है।",
+      "proj_title": "अब तक हमने क्या बनाया है",
+      "kind": "क्रिप्टो पोर्टफ़ोलियो ट्रैकर",
+      "desc": "ट्रेड खुद दर्ज करें या अपने वॉलेट कनेक्ट करें। Datum आपकी होल्डिंग्स, लाभ-हानि और हर ऑपरेशन का पूरा इतिहास दिखाता है।",
+      "f": [
+        [
+          "वॉलेट",
+          "होल्डिंग्स और कुल राशि"
+        ],
+        [
+          "लाभ",
+          "लाभ-हानि, रिटर्न और मूल्य का रुझान"
+        ],
+        [
+          "इतिहास",
+          "हर ऑपरेशन, क्रम से"
+        ],
+        [
+          "कनेक्शन",
+          "अलग-अलग चेन पर सिंक किए गए वॉलेट"
+        ]
+      ],
+      "chains": "समर्थित चेन",
+      "platforms": "डेस्कटॉप और फ़ोन के लिए वेब ऐप। iPhone और Android पर ब्राउज़र से इंस्टॉल करें।",
+      "avail": "ब्राज़ील और चुनिंदा देशों में, 10 भाषाओं में उपलब्ध।",
+      "open": "Datum खोलें",
+      "live": "लाइव",
+      "shots": "Datum के स्क्रीनशॉट",
+      "contact_title": "हमें लिखें।",
+      "contact_body": "सवाल, सुझाव या विचार। Bruno हर संदेश पढ़ते हैं।",
+      "proj_note": "Datum पहला है। और भी आ रहे हैं।"
+    },
+    "ar": {
+      "skip": "انتقل إلى المحتوى",
+      "nav_about": "من نحن",
+      "nav_projects": "المشاريع",
+      "nav_contact": "تواصل",
+      "lang": "اللغة",
+      "eyebrow": "استوديو برمجيات مستقل",
+      "title": "نصنع منتجات تُتقن مهمة واحدة.",
+      "body": "تصمّم Buma Labs برمجياتها وتبنيها وتديرها بنفسها. منتجنا الأول هو Datum: محفظتك المشفّرة كاملة، في مكان واحد واضح.",
+      "cta_projects": "عرض المشاريع",
+      "cta_contact": "تواصل معنا",
+      "about_title": "فكرة واحدة في كل مرة.",
+      "about_body": "ننطلق من مشكلة يومية ونبني حولها منتجًا مركّزًا. لكل مشروع اسمه وهويته الخاصة، ويحظى باهتمامنا الكامل.",
+      "proj_title": "ما بنيناه حتى الآن",
+      "kind": "أداة لتتبّع محافظ العملات المشفّرة",
+      "desc": "سجّل صفقاتك يدويًا أو اربط محافظك. يعرض Datum أصولك والأرباح والخسائر والسجل الكامل لكل عملية.",
+      "f": [
+        [
+          "المحفظة",
+          "الأصول والإجماليات"
+        ],
+        [
+          "الأرباح",
+          "الربح والخسارة والعائد وتطور القيمة"
+        ],
+        [
+          "السجل",
+          "كل العمليات بالترتيب"
+        ],
+        [
+          "الاتصالات",
+          "محافظ متزامنة عبر عدة شبكات"
+        ]
+      ],
+      "chains": "الشبكات المدعومة",
+      "platforms": "تطبيق ويب للحاسوب والهاتف. ثبّته من المتصفح على iPhone وAndroid.",
+      "avail": "متاح في البرازيل ودول مختارة، بعشر لغات.",
+      "open": "افتح Datum",
+      "live": "متاح",
+      "shots": "لقطات شاشة من Datum",
+      "contact_title": "راسلنا.",
+      "contact_body": "أسئلة أو ملاحظات أو أفكار. يقرأ برونو كل رسالة.",
+      "proj_note": "Datum هو الأول، والمزيد في الطريق."
+    }
+  }
+}
