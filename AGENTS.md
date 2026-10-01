@@ -64,3 +64,20 @@ Repo secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `INFRA_GITHUB_TOKEN`
 ## Commits
 
 Short single-line messages (`feat: …`, `fix: …`), one commit per concern, no trailers.
+
+## Datum screenshots and the social image
+
+Both are generated, not hand-made, so they can be redone when Datum's UI changes.
+
+- `tools/datum-screenshots/capture.mjs` opens the live Datum front end (https://datum.bumalabs.net) with a **fictional** account: a fake Cognito session in `localStorage`, and every backend/Cognito request answered from `fixtures.mjs` — nothing reaches Datum's real API or user pool, and any other host is blocked. It captures 3 desktop (1440×900 @2x) and 2 phone (390×845 @3x) screens in all 10 locales (BRL for pt-BR, USD elsewhere).
+- `tools/datum-screenshots/optimize.mjs` turns them into the WebP sources in `src/assets/screenshots/<locale>/`; `DatumCard.astro` picks the page's locale and Astro emits AVIF/WebP variants at build time.
+- `tools/og/og.html` → `public/og.png` (1200×630, language-neutral) via `tools/og/render.mjs`.
+
+```bash
+# Playwright's image has the browsers; its node_modules live in a named volume.
+docker run --rm -v "${PWD}/tools/datum-screenshots:/work" -v bumalabs_pw_nm:/work/node_modules -w /work mcr.microsoft.com/playwright:v1.63.0-noble \
+  sh -c "test -d node_modules/playwright || npm i --no-save playwright@1.63.0; node capture.mjs out"
+docker run --rm -v "${PWD}:/app" -v bumalabs_site_nm:/app/node_modules -w /app node:22 node tools/datum-screenshots/optimize.mjs
+```
+
+If Datum's backend URL or Cognito client changes, update the constants at the top of `capture.mjs` (`/datum/prod/*` in SSM).
