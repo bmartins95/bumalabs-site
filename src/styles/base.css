@@ -3,6 +3,8 @@
 :root {
   --font-sans: "Archivo Variable", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Inside the Datum card: Datum's own type, Inter. */
+  --font-datum: "Inter Variable", system-ui, sans-serif;
   --display-weight: 900;
   --display-line-height: 1;
   --display-transform: uppercase;
@@ -17,10 +19,22 @@
   --display-weight: 800;
 }
 
-[data-script="han"] { --font-sans: "Archivo Variable", "Noto Sans SC Variable", system-ui, sans-serif; }
-[data-script="japanese"] { --font-sans: "Archivo Variable", "Noto Sans JP Variable", system-ui, sans-serif; }
-[data-script="devanagari"] { --font-sans: "Archivo Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif; }
-[data-script="arabic"] { --font-sans: "Archivo Variable", "Noto Sans Arabic Variable", system-ui, sans-serif; }
+[data-script="han"] {
+  --font-sans: "Archivo Variable", "Noto Sans SC Variable", system-ui, sans-serif;
+  --font-datum: "Inter Variable", "Noto Sans SC Variable", system-ui, sans-serif;
+}
+[data-script="japanese"] {
+  --font-sans: "Archivo Variable", "Noto Sans JP Variable", system-ui, sans-serif;
+  --font-datum: "Inter Variable", "Noto Sans JP Variable", system-ui, sans-serif;
+}
+[data-script="devanagari"] {
+  --font-sans: "Archivo Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --font-datum: "Inter Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+}
+[data-script="arabic"] {
+  --font-sans: "Archivo Variable", "Noto Sans Arabic Variable", system-ui, sans-serif;
+  --font-datum: "Inter Variable", "Noto Sans Arabic Variable", system-ui, sans-serif;
+}
 
 [data-script="han"],
 [data-script="japanese"],
@@ -80,6 +94,12 @@ svg {
   outline-offset: 3px;
 }
 
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -127,4 +147,51 @@ svg {
 /* Directional icons mirror in RTL. */
 [dir="rtl"] .flip-rtl {
   transform: scaleX(-1);
+}
+
+/* Section rhythm shared by About, Projects and Contact. */
+.section {
+  border-top: 2px solid var(--rule);
+}
+
+.section-inner {
+  padding-block: 64px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 56px;
+}
+
+.h2 {
+  font-size: 26px;
+}
+
+@media (min-width: 560px) {
+  .h2 {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 900px) {
+  .section-inner {
+    padding-block: 96px;
+  }
+  .split {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  .h2 {
+    font-size: 40px;
+  }
+}
+
+/* Dashed "coming soon" tile with a mono label. */
+.placeholder-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--dash);
+  font-family: var(--font-mono);
+  color: var(--muted);
 }

@@ -1,0 +1,94 @@
+---
+// Datum's brand tile: a teal ring (quarter circle with a cut-out) and an
+// orange dot, in Datum's own colours whatever the site theme. The hero wall
+// and the project list draw it with slightly different proportions.
+interface Props {
+  label: string;
+  variant: "wall" | "project";
+  class?: string;
+}
+
+const { label, variant, class: className } = Astro.props;
+---
+
+<div class:list={["datum-tile", `datum-tile--${variant}`, className]} aria-hidden="true">
+  <div class="ring"></div>
+  <div class="cut"></div>
+  <div class="dot"></div>
+  <span class="label">{label}</span>
+</div>
+
+<style>
+  /* Artwork: drawn with physical sides on purpose, so it does not mirror in RTL. */
+  .datum-tile {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--datum-bg);
+  }
+
+  .ring,
+  .cut,
+  .dot {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+
+  .ring {
+    width: 100%;
+    height: 100%;
+    background: var(--datum-teal);
+    border-top-right-radius: 100%;
+  }
+
+  .cut {
+    background: var(--datum-bg);
+    border-top-right-radius: 100%;
+  }
+
+  .dot {
+    border-radius: 50%;
+    background: var(--datum-orange);
+  }
+
+  .label {
+    position: absolute;
+    right: 8%;
+    top: 6%;
+    font-family: var(--font-mono);
+    color: var(--datum-muted);
+  }
+
+  .datum-tile--wall .cut {
+    width: 80%;
+    height: 80%;
+  }
+
+  .datum-tile--wall .dot {
+    left: 14%;
+    bottom: 14%;
+    width: 16%;
+    height: 16%;
+  }
+
+  .datum-tile--wall .label {
+    font-size: 11px;
+  }
+
+  .datum-tile--project .cut {
+    width: 86%;
+    height: 86%;
+  }
+
+  .datum-tile--project .dot {
+    left: 16%;
+    bottom: 16%;
+    width: 15%;
+    height: 15%;
+  }
+
+  .datum-tile--project .label {
+    font-size: 12px;
+  }
+</style>
