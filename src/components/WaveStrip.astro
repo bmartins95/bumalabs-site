@@ -1,0 +1,48 @@
+---
+// Full-bleed strip of three rows of 48px tiles drawing continuous waves.
+// Each row alternates "down" tiles (colour A on top, with a half-disc of A
+// hanging into B) and "up" tiles (the mirror image); each row starts one tile
+// later than the one above and swaps A/B. One SVG pattern per colour pair
+// replaces the prototype's 144 divs and renders identically.
+const T = 48;
+---
+
+<div class="waves" aria-hidden="true">
+  <svg width="100%" height={T * 3} focusable="false">
+    <defs>
+      {
+        [
+          { id: "wave-plaster", a: "plaster", b: "ink", shift: 0 },
+          { id: "wave-ink", a: "ink", b: "plaster", shift: T },
+        ].map(({ id, a, b, shift }) => (
+          <pattern id={id} width={T * 2} height={T} patternUnits="userSpaceOnUse" patternTransform={`translate(${shift} 0)`}>
+            <rect class={b} width={T} height={T} />
+            <rect class={a} width={T} height={T / 2} />
+            <path class={a} d={`M0 ${T / 2} A${T / 2} ${T / 2} 0 0 0 ${T} ${T / 2} Z`} />
+            <rect class={a} x={T} width={T} height={T} />
+            <rect class={b} x={T} y={T / 2} width={T} height={T / 2} />
+            <path class={b} d={`M${T} ${T / 2} A${T / 2} ${T / 2} 0 0 1 ${T * 2} ${T / 2} Z`} />
+          </pattern>
+        ))
+      }
+    </defs>
+    <rect width="100%" height={T} fill="url(#wave-plaster)" />
+    <rect y={T} width="100%" height={T} fill="url(#wave-ink)" />
+    <rect y={T * 2} width="100%" height={T} fill="url(#wave-plaster)" />
+  </svg>
+</div>
+
+<style>
+  .waves {
+    border-top: 2px solid var(--rule);
+    overflow: hidden;
+  }
+
+  .ink {
+    fill: var(--ink);
+  }
+
+  .plaster {
+    fill: var(--plaster);
+  }
+</style>

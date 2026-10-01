@@ -1,0 +1,65 @@
+---
+import type { Strings } from "../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container section-inner split">
+    <div class="label">
+      <div class="badge" aria-hidden="true"><div class="badge-shape"></div></div>
+      <p class="eyebrow">{t.nav_about}</p>
+    </div>
+    <div class="content">
+      <h2 id="about-title" class="display h2">{t.about_title}</h2>
+      <p class="body">{t.about_body}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .label {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  /* Plaster tile with an ink semicircle hanging from the top. */
+  .badge {
+    position: relative;
+    overflow: hidden;
+    width: 56px;
+    height: 56px;
+    background: var(--plaster);
+    outline: 2px solid var(--rule);
+    outline-offset: -2px;
+  }
+
+  .badge-shape {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--ink);
+    border-radius: 0 0 999px 999px;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 720px;
+  }
+
+  .body {
+    font-size: 19px;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+</style>

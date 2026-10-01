@@ -1,0 +1,136 @@
+---
+import type { Strings } from "../i18n";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../data/contact";
+import Icon from "./Icon.astro";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="contact" class="band" aria-labelledby="contact-title">
+  <!-- Same yellow as the band, so it only shows if the band colour changes. -->
+  <div class="corner" aria-hidden="true"></div>
+  <div class="container section-inner split inner">
+    <p class="eyebrow label">{t.nav_contact}</p>
+    <div class="content">
+      <h2 id="contact-title" class="display h2">{t.contact_title}</h2>
+      <p class="body">{t.contact_body}</p>
+      <div class="links">
+        <a class="email" href={`mailto:${CONTACT_EMAIL}`}>
+          <Icon name="mail" size={28} class="email-icon" />
+          <span class="ltr">{CONTACT_EMAIL}</span>
+        </a>
+        <a class="linkedin" href={LINKEDIN_URL} target="_blank" rel="noopener">
+          <Icon name="brand-linkedin" size={20} />
+          LinkedIn
+          <Icon name="arrow-up-right" size={15} class="flip-rtl" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    position: relative;
+    overflow: hidden;
+    background: var(--band);
+    color: var(--band-text);
+  }
+
+  .band :focus-visible {
+    outline-color: var(--band-text);
+  }
+
+  .corner {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    width: 96px;
+    height: 96px;
+    background: var(--highlight);
+    border-end-start-radius: 100%;
+  }
+
+  .inner {
+    position: relative;
+  }
+
+  .label {
+    padding-top: 8px;
+    color: var(--band-muted);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 760px;
+  }
+
+  .body {
+    font-size: 19px;
+    color: var(--band-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .email {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    padding-bottom: 6px;
+    border-bottom: 4px solid var(--band-line);
+    font-stretch: 112%;
+    font-weight: 800;
+    font-size: 19px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .email :global(.email-icon) {
+    flex: none;
+    width: 0.85em;
+    height: 0.85em;
+  }
+
+  .linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .email:hover,
+  .linkedin:hover {
+    opacity: 0.8;
+  }
+
+  @media (min-width: 560px) {
+    .email {
+      font-size: 24px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .corner {
+      width: 200px;
+      height: 200px;
+    }
+    .email {
+      font-size: 34px;
+    }
+  }
+</style>

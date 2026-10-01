@@ -9,15 +9,17 @@ interface Props {
   // Each instance needs its own id for its <label>.
   id: string;
   icon?: IconName;
+  // The footer's smaller variant.
+  compact?: boolean;
   class?: string;
 }
 
-const { current, label, id, icon = "world", class: className } = Astro.props;
+const { current, label, id, icon = "world", compact = false, class: className } = Astro.props;
 ---
 
-<div class:list={["lang-select", className]}>
+<div class:list={["lang-select", { compact }, className]}>
   <label for={id} class="visually-hidden">{label}</label>
-  <Icon name={icon} size={18} class="lang-select-icon" />
+  <Icon name={icon} size={compact ? 16 : 17} class="lang-select-icon" />
   <select id={id} data-language-select>
     {
       LOCALES.map((locale) => (
@@ -27,7 +29,7 @@ const { current, label, id, icon = "world", class: className } = Astro.props;
       ))
     }
   </select>
-  <Icon name="chevron-down" size={16} class="lang-select-chevron" />
+  <Icon name="chevron-down" size={compact ? 13 : 14} class="lang-select-chevron" />
 </div>
 
 <script>
@@ -65,6 +67,7 @@ const { current, label, id, icon = "world", class: className } = Astro.props;
   .lang-select :global(.lang-select-icon),
   .lang-select :global(.lang-select-chevron) {
     position: absolute;
+    color: var(--text);
     pointer-events: none;
   }
 
@@ -74,5 +77,14 @@ const { current, label, id, icon = "world", class: className } = Astro.props;
 
   .lang-select :global(.lang-select-chevron) {
     inset-inline-end: 10px;
+  }
+
+  .compact select {
+    height: 38px;
+    padding-inline: 32px 28px;
+  }
+
+  .compact :global(.lang-select-chevron) {
+    inset-inline-end: 9px;
   }
 </style>

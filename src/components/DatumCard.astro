@@ -1,0 +1,363 @@
+---
+// Datum's project card. It always uses Datum's own dark tokens and type,
+// in both site themes. No prices, plans or app-store badges, on purpose.
+import type { Strings } from "../i18n";
+import { DATUM_CHAINS, type Project } from "../data/projects";
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  project: Project;
+  t: Strings;
+}
+
+const { project, t } = Astro.props;
+const titleId = `project-${project.slug}`;
+const FEATURE_ICONS: IconName[] = ["wallet", "trending-up", "receipt", "plug-connected"];
+const [wallet, profit, history, connections] = t.f.map(([name]) => `Datum — ${name}`);
+
+// Placeholders until the real screenshots land (phase 5).
+const desktopShots = [
+  { alt: wallet, label: "desktop 16:10 · wallet", cls: "d1" },
+  { alt: profit, label: "desktop 16:10 · profit" },
+  { alt: history, label: "desktop 16:10 · history" },
+];
+const phoneShots = [
+  { alt: wallet, label: "phone · wallet" },
+  { alt: connections, label: "phone · connections" },
+];
+---
+
+<article class="card" aria-labelledby={titleId}>
+  <div class="head">
+    <svg class="logo" width="48" height="48" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+      <rect x="4" y="4" width="504" height="504" rx="115" fill="#1d1d20" stroke="#26262b" stroke-width="8"></rect>
+      <path
+        d="M148 118 L148 394 L232 394 C348 394 410 336 410 256 C410 176 348 118 232 118 Z"
+        fill="none"
+        stroke="#2dd4bf"
+        stroke-width="31"
+        stroke-linejoin="round"></path>
+      <circle cx="263" cy="256" r="31" fill="#f97316"></circle>
+    </svg>
+    <div class="title-block">
+      <div class="title-row">
+        <h3 id={titleId} class="wordmark ltr">datum<span class="dot">.</span></h3>
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span>{t.live}</span>
+      </div>
+      <p class="kind">{t.kind}</p>
+    </div>
+    <a class="open" href={project.url} target="_blank" rel="noopener">
+      {t.open}
+      <Icon name="arrow-up-right" size={17} class="flip-rtl" />
+    </a>
+  </div>
+
+  <p class="desc">{t.desc}</p>
+
+  <div class="shots" role="group" aria-label={t.shots}>
+    <div class:list={["shot", "desktop", desktopShots[0].cls]} role="img" aria-label={desktopShots[0].alt}>
+      <span class="shot-label ltr">{desktopShots[0].label}</span>
+    </div>
+    {
+      phoneShots.map((shot) => (
+        <div class="shot phone" role="img" aria-label={shot.alt}>
+          <span class="shot-label ltr">{shot.label}</span>
+        </div>
+      ))
+    }
+    <div class="row2">
+      {
+        desktopShots.slice(1).map((shot) => (
+          <div class="shot desktop" role="img" aria-label={shot.alt}>
+            <span class="shot-label ltr">{shot.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <ul class="features">
+    {
+      t.f.map(([name, description], i) => (
+        <li class="feature">
+          <Icon name={FEATURE_ICONS[i]} size={20} class="feature-icon" />
+          <span class="feature-name">{name}</span>
+          <span class="feature-desc">{description}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="info">
+    <div class="chains">
+      <span class="info-label">{t.chains}</span>
+      <ul class="chips">
+        {DATUM_CHAINS.map((chain) => <li class="chip ltr">{chain}</li>)}
+      </ul>
+    </div>
+    <div class="facts">
+      <p class="fact"><Icon name="devices" size={18} class="fact-icon" /><span>{t.platforms}</span></p>
+      <p class="fact"><Icon name="world" size={18} class="fact-icon" /><span>{t.avail}</span></p>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--datum-line);
+    background: var(--datum-bg);
+    color: var(--datum-text-strong);
+    font-family: var(--font-datum);
+  }
+
+  .card :focus-visible {
+    outline-color: var(--datum-teal);
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+  }
+
+  .logo {
+    flex: none;
+  }
+
+  .title-block {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 180px;
+  }
+
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wordmark {
+    font-family: "Space Grotesk Variable", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .dot {
+    color: var(--datum-orange);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.12);
+    color: var(--datum-teal);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--datum-teal);
+  }
+
+  .kind {
+    font-size: 15px;
+    color: var(--datum-muted);
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--datum-teal);
+    color: var(--datum-on-teal);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .open:hover {
+    background: var(--datum-teal-hover);
+  }
+
+  .desc {
+    max-width: 680px;
+    font-size: 17px;
+    color: var(--datum-text);
+    text-wrap: pretty;
+  }
+
+  /* Narrow: desktop 1 full width, phones side by side, then desktops 2 and 3. */
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .d1,
+  .row2 {
+    grid-column: 1 / -1;
+  }
+
+  .row2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .shot {
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid var(--datum-line);
+    background: repeating-linear-gradient(135deg, #1b1b1e 0 10px, #202024 10px 20px);
+  }
+
+  .desktop {
+    aspect-ratio: 16 / 10;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .phone {
+    aspect-ratio: 9 / 19.5;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .shot-label {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--datum-bg);
+    color: var(--datum-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .phone .shot-label {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid var(--datum-line);
+    border-radius: 10px;
+    background: var(--datum-surf);
+  }
+
+  .card :global(.feature-icon) {
+    color: var(--datum-teal);
+  }
+
+  .feature-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--datum-muted);
+  }
+
+  .info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--datum-line);
+  }
+
+  .chains,
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .info-label {
+    font-size: 13px;
+    color: var(--datum-muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    padding: 5px 11px;
+    border: 1px solid var(--datum-line);
+    border-radius: 8px;
+    background: var(--datum-surf);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .fact {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--datum-muted);
+  }
+
+  .card :global(.fact-icon) {
+    flex: none;
+    margin-top: 1px;
+    color: var(--datum-text-strong);
+  }
+
+  @media (min-width: 560px) {
+    .row2,
+    .features {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .card {
+      padding: 32px;
+    }
+    .shots {
+      grid-template-columns: minmax(0, 3.45fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .d1 {
+      grid-column: auto;
+    }
+    .features {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .info {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

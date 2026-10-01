@@ -1,0 +1,77 @@
+---
+import type { Strings } from "../i18n";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../data/contact";
+import Icon from "./Icon.astro";
+import LanguageSelect from "./LanguageSelect.astro";
+import Mark from "./Mark.astro";
+
+interface Props {
+  locale: string;
+  t: Strings;
+}
+
+const { locale, t } = Astro.props;
+---
+
+<footer class="container footer">
+  <div class="brand">
+    <Mark size={22} />
+    <span class="copyright">© 2026 Buma Labs</span>
+  </div>
+  <div class="links">
+    <a href={LINKEDIN_URL} target="_blank" rel="noopener">
+      <Icon name="brand-linkedin" size={17} />
+      LinkedIn
+    </a>
+    <a href={`mailto:${CONTACT_EMAIL}`} class="ltr">
+      <Icon name="mail" size={17} />
+      {CONTACT_EMAIL}
+    </a>
+    <LanguageSelect current={locale} label={t.lang} id="lang-footer" icon="language" compact />
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    padding-top: 32px;
+    padding-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .copyright {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+</style>

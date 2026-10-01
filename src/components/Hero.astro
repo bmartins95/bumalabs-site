@@ -1,0 +1,120 @@
+---
+import type { Strings } from "../i18n";
+import Icon from "./Icon.astro";
+import TileWall from "./TileWall.astro";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="container hero" aria-labelledby="hero-title">
+  <div class="text">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1 id="hero-title" class="display">{t.title}</h1>
+    <p class="lead">{t.body}</p>
+    <div class="actions">
+      <a class="button primary" href="#projects">
+        {t.cta_projects}
+        <Icon name="arrow-down" size={17} />
+      </a>
+      <a class="button secondary" href="#contact">{t.cta_contact}</a>
+    </div>
+  </div>
+  <TileWall />
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    padding-block: 56px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  h1 {
+    max-width: 960px;
+    font-size: 32px;
+    overflow-wrap: break-word;
+  }
+
+  .lead {
+    max-width: 560px;
+    font-size: 18px;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border: 2px solid var(--rule);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .primary:hover {
+    border-color: var(--text);
+    background: var(--text);
+  }
+
+  .secondary:hover {
+    background: var(--surf);
+  }
+
+  @media (min-width: 560px) {
+    h1 {
+      font-size: 44px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      padding-block: 96px;
+    }
+    h1 {
+      font-size: 58px;
+    }
+    .lead {
+      font-size: 20px;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    }
+    .hero :global(.wall) {
+      justify-self: end;
+    }
+    h1 {
+      font-size: 60px;
+    }
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import type { Strings } from "../i18n";
+import { PROJECTS } from "../data/projects";
+import DatumCard from "./DatumCard.astro";
+import DatumTile from "./DatumTile.astro";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+
+// Each project brings its own tile and card.
+const RENDERERS = {
+  datum: { Tile: DatumTile, Card: DatumCard },
+};
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container section-inner projects">
+    <div class="heading">
+      <p class="eyebrow">{t.nav_projects}</p>
+      <h2 id="projects-title" class="display h2">{t.proj_title}</h2>
+    </div>
+
+    <ul class="list">
+      {
+        PROJECTS.map((project) => {
+          const { Tile, Card } = RENDERERS[project.slug];
+          return (
+            <li class="item">
+              <Tile label={project.index} variant="project" class="item-tile" />
+              <Card project={project} t={t} />
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <div class="more">
+      <div class="placeholder-tile more-tile" aria-hidden="true">02</div>
+      <div class="placeholder-tile more-tile" aria-hidden="true">03</div>
+      <p class="note">{t.proj_note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Narrow: a 72px tile above the card. Wide: a 200px tile beside it. */
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .item :global(.item-tile) {
+    width: 72px;
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .more-tile {
+    width: 48px;
+    height: 48px;
+    font-size: 12px;
+  }
+
+  .note {
+    margin-inline-start: 8px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .item {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+    .item :global(.item-tile) {
+      width: 200px;
+    }
+  }
+</style>
