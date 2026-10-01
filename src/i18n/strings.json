@@ -93,7 +93,7 @@
       "live": "Live",
       "shots": "Datum screenshots",
       "contact_title": "Write to us.",
-      "contact_body": "Questions, feedback or ideas. Bruno reads every message.",
+      "contact_body": "Questions, feedback or ideas. Send them our way, we read every message.",
       "proj_note": "Datum is the first. More are on the way."
     },
     "pt-BR": {
@@ -181,7 +181,7 @@
       "live": "Activo",
       "shots": "Capturas de pantalla de Datum",
       "contact_title": "Escríbenos.",
-      "contact_body": "Preguntas, comentarios o ideas. Bruno lee cada mensaje.",
+      "contact_body": "Preguntas, comentarios o ideas. Escríbenos, leemos todos los mensajes.",
       "proj_note": "Datum es el primero. Vienen más."
     },
     "fr": {
@@ -225,7 +225,7 @@
       "live": "En ligne",
       "shots": "Captures d'écran de Datum",
       "contact_title": "Écrivez-nous.",
-      "contact_body": "Questions, retours ou idées. Bruno lit chaque message.",
+      "contact_body": "Questions, retours ou idées. Écrivez-nous, nous lisons tous les messages.",
       "proj_note": "Datum est le premier. D'autres suivront."
     },
     "de": {
@@ -269,7 +269,7 @@
       "live": "Verfügbar",
       "shots": "Screenshots von Datum",
       "contact_title": "Schreiben Sie uns.",
-      "contact_body": "Fragen, Feedback oder Ideen. Bruno liest jede Nachricht.",
+      "contact_body": "Fragen, Feedback oder Ideen. Schreiben Sie uns, wir lesen jede Nachricht.",
       "proj_note": "Datum ist das erste. Weitere folgen."
     },
     "ru": {
@@ -313,7 +313,7 @@
       "live": "Работает",
       "shots": "Скриншоты Datum",
       "contact_title": "Напишите нам.",
-      "contact_body": "Вопросы, отзывы или идеи. Бруно читает каждое письмо.",
+      "contact_body": "Вопросы, отзывы или идеи. Пишите — мы читаем каждое письмо.",
       "proj_note": "Datum — первый. Скоро будут и другие."
     },
     "zh-CN": {
@@ -357,7 +357,7 @@
       "live": "已上线",
       "shots": "Datum 截图",
       "contact_title": "给我们写信。",
-      "contact_body": "问题、反馈或想法都欢迎。Bruno 会阅读每一封邮件。",
+      "contact_body": "问题、反馈或想法都欢迎。尽管发来，每一封邮件我们都会阅读。",
       "proj_note": "Datum 是第一款，更多产品正在路上。"
     },
     "ja": {
@@ -401,7 +401,7 @@
       "live": "公開中",
       "shots": "Datum のスクリーンショット",
       "contact_title": "ご連絡はこちらへ。",
-      "contact_body": "ご質問、ご意見、アイデアなど。Bruno がすべてのメッセージに目を通します。",
+      "contact_body": "ご質問、ご意見、アイデアなど。お気軽にお送りください。すべてのメッセージに目を通します。",
       "proj_note": "Datum が最初のひとつ。次も準備中です。"
     },
     "hi": {
@@ -445,7 +445,7 @@
       "live": "लाइव",
       "shots": "Datum के स्क्रीनशॉट",
       "contact_title": "हमें लिखें।",
-      "contact_body": "सवाल, सुझाव या विचार। Bruno हर संदेश पढ़ते हैं।",
+      "contact_body": "सवाल, सुझाव या विचार। बेझिझक भेजें, हम हर संदेश पढ़ते हैं।",
       "proj_note": "Datum पहला है। और भी आ रहे हैं।"
     },
     "ar": {
@@ -489,7 +489,7 @@
       "live": "متاح",
       "shots": "لقطات شاشة من Datum",
       "contact_title": "راسلنا.",
-      "contact_body": "أسئلة أو ملاحظات أو أفكار. يقرأ برونو كل رسالة.",
+      "contact_body": "أسئلة أو ملاحظات أو أفكار. أرسلها إلينا، فنحن نقرأ كل رسالة.",
       "proj_note": "Datum هو الأول، والمزيد في الطريق."
     }
   }
