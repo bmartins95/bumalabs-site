@@ -17,6 +17,7 @@ interface Props {
 const { current, label, id, icon = "world", compact = false, class: className } = Astro.props;
 ---
 
+<!-- Changing it is handled by public/lang.js. -->
 <div class:list={["lang-select", { compact }, className]}>
   <label for={id} class="visually-hidden">{label}</label>
   <Icon name={icon} size={compact ? 16 : 17} class="lang-select-icon" />
@@ -31,14 +32,6 @@ const { current, label, id, icon = "world", compact = false, class: className } 
   </select>
   <Icon name="chevron-down" size={compact ? 13 : 14} class="lang-select-chevron" />
 </div>
-
-<script>
-  for (const select of document.querySelectorAll<HTMLSelectElement>("[data-language-select]")) {
-    select.addEventListener("change", () => {
-      window.location.assign(select.value);
-    });
-  }
-</script>
 
 <style>
   .lang-select {

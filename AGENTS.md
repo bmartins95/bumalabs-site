@@ -23,11 +23,14 @@ scripts/ci-*.sh         # called by aws-shared-pipeline's deploy-stage.yml
 - `en` lives at `/`, every other locale at `/<code lowercased>/` (`/pt-br/`, `/zh-cn/`, …).
 - In prod, Portuguese is served at the root of `bumalabs.com.br` (aws-infra `web.hostPrefixes` maps that host to `/pt-br`; `bumalabs.net/pt-br/` 301s there). `ORIGINS` in `src/config/site.ts` must mirror `hostPrefixes` in `infra/prod.yaml` — a test checks it.
 - Each locale has its own page file so that page only loads its own fonts: the Noto CJK CSS alone is ~100 KB. Adding a locale = strings in `strings.json` + a page file (tests check both).
+- Language choice and first-visit detection live in `public/lang.js` (plain JS, loaded blocking at the end of `<head>`, reads the hreflang links). On `/` (English) a visitor who never chose goes to the best match for `navigator.languages`; a choice made in either language select is saved in `localStorage["bumalabs.lang"]` and carried across domains as `?lang=<code>`. Tested in `src/i18n/lang.test.ts`.
+- `robots.txt` and `sitemap.xml` are generated per stage (`src/pages/*.ts`); only prod allows crawling.
+- Feature names in `strings.json` (`f[*][0]`) must match Datum's own navigation labels (`crypto-assist/shared/src/i18n/locales/*.ts`, `nav_*`).
 - Arabic is `dir="rtl"`: use logical properties only (`margin-inline-*`, `inset-inline-*`, `padding-inline-*`), never left/right. Add `flip-rtl` to directional icons and `ltr` to emails, URLs and wordmarks.
 
 ## CSP: nothing inline
 
-CloudFront serves `default-src 'self'` with no `unsafe-inline` (see `csp` in `infra/*.yaml`). So: no `<style>`/`<script>` inlined into HTML (Astro is configured not to), no `style="…"` attributes, no `define:vars`, no external fonts or CDNs — fonts are self-hosted via Fontsource, icons are inlined SVG (`Icon.astro`). Check after a build: `grep -r '<style\|style="' dist --include=*.html` must print nothing.
+CloudFront serves `default-src 'self'` with no `unsafe-inline` (see `csp` in `infra/*.yaml`). So: no `<style>`/`<script>` inlined into HTML (Astro is configured not to), no `style="…"` attributes, no `define:vars`, no external fonts or CDNs — fonts are self-hosted via Fontsource, icons are inlined SVG (`Icon.astro`). Check after a build: `grep -rE '<style|style="|<script>' dist --include=*.html` must print nothing.
 
 ## Commands
 
