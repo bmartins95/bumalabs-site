@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Mark from "../components/Mark.astro";
+import { DEFAULT_LOCALE } from "../i18n";
+import { localeUrl } from "../config/site";
+---
+
+<Base locale={DEFAULT_LOCALE} noindex>
+  <main id="main" class="container not-found">
+    <Mark size={56} />
+    <h1 class="display">Page not found</h1>
+    <p><a href={localeUrl(DEFAULT_LOCALE)}>Buma Labs</a></p>
+  </main>
+</Base>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: 96px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  a {
+    font-weight: 700;
+  }
+</style>

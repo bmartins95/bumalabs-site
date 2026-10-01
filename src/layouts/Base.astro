@@ -1,0 +1,49 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import { getLocale, scriptOf, stringsFor } from "../i18n";
+import { alternateUrls, localeUrl } from "../config/site";
+
+interface Props {
+  locale: string;
+  // Pages that are not a locale's home (the 404) are not indexed.
+  noindex?: boolean;
+}
+
+const { locale, noindex = false } = Astro.props;
+const { dir } = getLocale(locale);
+const t = stringsFor(locale);
+---
+
+<!doctype html>
+<html lang={locale} dir={dir} data-script={scriptOf(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buma Labs</title>
+    <meta name="description" content={t.body} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={localeUrl(locale)} />
+          {alternateUrls().map(({ hreflang, href }) => (
+            <link rel="alternate" hreflang={hreflang} href={href} />
+          ))}
+        </>
+      )
+    }
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

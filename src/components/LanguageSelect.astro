@@ -1,0 +1,78 @@
+---
+import { LOCALES } from "../i18n";
+import { localeUrl } from "../config/site";
+import Icon, { type IconName } from "./Icon.astro";
+
+interface Props {
+  current: string;
+  label: string;
+  // Each instance needs its own id for its <label>.
+  id: string;
+  icon?: IconName;
+  class?: string;
+}
+
+const { current, label, id, icon = "world", class: className } = Astro.props;
+---
+
+<div class:list={["lang-select", className]}>
+  <label for={id} class="visually-hidden">{label}</label>
+  <Icon name={icon} size={18} class="lang-select-icon" />
+  <select id={id} data-language-select>
+    {
+      LOCALES.map((locale) => (
+        <option value={localeUrl(locale.code)} lang={locale.code} selected={locale.code === current}>
+          {locale.nativeName}
+        </option>
+      ))
+    }
+  </select>
+  <Icon name="chevron-down" size={16} class="lang-select-chevron" />
+</div>
+
+<script>
+  for (const select of document.querySelectorAll<HTMLSelectElement>("[data-language-select]")) {
+    select.addEventListener("change", () => {
+      window.location.assign(select.value);
+    });
+  }
+</script>
+
+<style>
+  .lang-select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    max-width: 200px;
+  }
+
+  select {
+    appearance: none;
+    width: 100%;
+    height: 40px;
+    padding-inline: 34px 30px;
+    border: 2px solid var(--rule);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .lang-select :global(.lang-select-icon),
+  .lang-select :global(.lang-select-chevron) {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .lang-select :global(.lang-select-icon) {
+    inset-inline-start: 10px;
+  }
+
+  .lang-select :global(.lang-select-chevron) {
+    inset-inline-end: 10px;
+  }
+</style>

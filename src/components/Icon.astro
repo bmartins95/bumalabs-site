@@ -1,0 +1,59 @@
+---
+// Tabler outline icons, inlined at build time (no webfont, no runtime JS).
+import world from "@tabler/icons/outline/world.svg?raw";
+import chevronDown from "@tabler/icons/outline/chevron-down.svg?raw";
+import language from "@tabler/icons/outline/language.svg?raw";
+import arrowDown from "@tabler/icons/outline/arrow-down.svg?raw";
+import arrowUpRight from "@tabler/icons/outline/arrow-up-right.svg?raw";
+import mail from "@tabler/icons/outline/mail.svg?raw";
+import brandLinkedin from "@tabler/icons/outline/brand-linkedin.svg?raw";
+import wallet from "@tabler/icons/outline/wallet.svg?raw";
+import trendingUp from "@tabler/icons/outline/trending-up.svg?raw";
+import receipt from "@tabler/icons/outline/receipt.svg?raw";
+import plugConnected from "@tabler/icons/outline/plug-connected.svg?raw";
+import devices from "@tabler/icons/outline/devices.svg?raw";
+
+const ICONS = {
+  world,
+  "chevron-down": chevronDown,
+  language,
+  "arrow-down": arrowDown,
+  "arrow-up-right": arrowUpRight,
+  mail,
+  "brand-linkedin": brandLinkedin,
+  wallet,
+  "trending-up": trendingUp,
+  receipt,
+  "plug-connected": plugConnected,
+  devices,
+};
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+
+// Keep only the drawing: the outer <svg> is rebuilt with our own attributes.
+const inner = ICONS[name].replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  class:list={["icon", className]}
+  set:html={inner}
+/>

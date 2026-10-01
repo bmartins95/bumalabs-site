@@ -1,0 +1,60 @@
+/* "Calçadão" palette from the design handoff. The theme follows
+   prefers-color-scheme live; there is no manual toggle. */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f1ea;
+  --surf: #eae6dc;
+  --text: #141414;
+  --muted: #4d4a43;
+  --rule: #141414;
+  --accent: #141414;
+  --on-accent: #f4f1ea;
+  --mark-bg: #f4f1ea;
+  --mark-fg: #141414;
+  --focus: #141414;
+  --dash: #8c887c;
+
+  /* Same in both themes. */
+  --band: #f2c230;
+  --band-text: #141414;
+  --band-muted: #3a3420;
+  --band-line: #141414;
+
+  /* Tile colours are the same in both themes, so tiles and waves read as
+     physical objects. "primary" and "ink" are the same colour. */
+  --ink: #141414;
+  --highlight: #f2c230;
+  --plaster: #f4f1ea;
+
+  /* Datum's own tokens, used only inside its card and tile. */
+  --datum-bg: #17171a;
+  --datum-surf: #1d1d20;
+  --datum-line: #26262b;
+  --datum-text-strong: #f4f4f5;
+  --datum-text: #e4e4e7;
+  --datum-muted: #a1a1aa;
+  --datum-teal: #2dd4bf;
+  --datum-teal-hover: #14b8a6;
+  --datum-on-teal: #062a26;
+  --datum-orange: #f97316;
+
+  --container: 1200px;
+  --gutter: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d0d;
+    --surf: #181818;
+    --text: #f4f1ea;
+    --muted: #bdb8ad;
+    --rule: #f4f1ea;
+    --accent: #f2c230;
+    --on-accent: #141414;
+    --mark-bg: #262626;
+    --mark-fg: #f4f1ea;
+    --focus: #f2c230;
+    --dash: #4a4a4a;
+  }
+}

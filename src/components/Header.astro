@@ -1,0 +1,98 @@
+---
+import type { Strings } from "../i18n";
+import LanguageSelect from "./LanguageSelect.astro";
+import Mark from "./Mark.astro";
+
+interface Props {
+  locale: string;
+  t: Strings;
+}
+
+const { locale, t } = Astro.props;
+---
+
+<a class="skip-link" href="#main">{t.skip}</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <Mark size={32} />
+      <span class="wordmark ltr">BUMA LABS</span>
+    </a>
+    <nav aria-label="Main" class="main-nav">
+      <a href="#about">{t.nav_about}</a>
+      <a href="#projects">{t.nav_projects}</a>
+      <a href="#contact">{t.nav_contact}</a>
+    </nav>
+    <LanguageSelect current={locale} label={t.lang} id="lang-header" />
+  </div>
+</header>
+
+<style>
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-100%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 2px solid var(--rule);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 68px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-inline-end: auto;
+    text-decoration: none;
+  }
+
+  .wordmark {
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .main-nav a {
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .main-nav a:hover {
+    color: var(--accent);
+  }
+
+  @media (min-width: 900px) {
+    .main-nav {
+      display: flex;
+    }
+  }
+</style>
