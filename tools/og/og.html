@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Source of public/og.png (1200×630). Language-neutral on purpose: the same
+     image serves all 10 locales. Rendered by tools/og/render.mjs. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../node_modules/@fontsource-variable/archivo/wdth.css" />
+    <link rel="stylesheet" href="../../node_modules/@fontsource/ibm-plex-mono/500.css" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { width: 1200px; height: 630px; overflow: hidden; background: #f4f1ea; color: #141414; font-family: "Archivo Variable", sans-serif; }
+      .frame { position: relative; width: 1200px; height: 630px; }
+      .brand { position: absolute; left: 72px; top: 96px; display: flex; flex-direction: column; gap: 36px; }
+      .lockup { display: flex; align-items: center; gap: 28px; }
+      .wordmark { font-stretch: 125%; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -0.01em; }
+      .domain { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 26px; color: #4d4a43; letter-spacing: 0.02em; }
+      .wall { position: absolute; right: 72px; top: 72px; display: grid; grid-template-columns: repeat(3, 108px); }
+      .tile { position: relative; overflow: hidden; width: 108px; height: 108px; }
+      .s { position: absolute; }
+      .ink { background: #141414; } .plaster { background: #f4f1ea; } .yellow { background: #f2c230; }
+      .q-bl { left: 0; bottom: 0; width: 100%; height: 100%; border-top-right-radius: 100%; }
+      .q-tr { right: 0; top: 0; width: 100%; height: 100%; border-bottom-left-radius: 100%; }
+      .hang { left: 0; top: 0; width: 100%; height: 50%; border-radius: 0 0 999px 999px; }
+      .dot { inset: 20%; border-radius: 50%; }
+      .datum { background: #17171a; }
+      .datum .ring { left: 0; bottom: 0; width: 100%; height: 100%; background: #2dd4bf; border-top-right-radius: 100%; }
+      .datum .cut { left: 0; bottom: 0; width: 80%; height: 80%; background: #17171a; border-top-right-radius: 100%; }
+      .datum .o { left: 14%; bottom: 14%; width: 16%; height: 16%; border-radius: 50%; background: #f97316; }
+      .waves rect { shape-rendering: crispEdges; }
+      .waves { position: absolute; left: 0; bottom: 0; width: 1200px; border-top: 3px solid #141414; }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="brand">
+        <div class="lockup">
+          <svg width="88" height="88" viewBox="0 0 512 512">
+            <rect width="512" height="512" fill="#f4f1ea" />
+            <rect x="80" y="80" width="176" height="352" fill="#141414" />
+            <path d="M256 256 A88 88 0 0 1 256 432 Z" fill="#141414" />
+            <path d="M256 256 L256 80 A176 176 0 0 1 432 256 Z" fill="#f2c230" />
+          </svg>
+          <span class="wordmark">BUMA LABS</span>
+        </div>
+        <span class="domain">bumalabs.net</span>
+      </div>
+
+      <div class="wall">
+        <div class="tile ink"><div class="s plaster q-bl"></div></div>
+        <div class="tile plaster"><div class="s ink hang"></div></div>
+        <div class="tile yellow"><div class="s ink dot"></div></div>
+        <div class="tile yellow"><div class="s ink q-bl"></div></div>
+        <div class="tile datum"><div class="s ring"></div><div class="s cut"></div><div class="s o"></div></div>
+        <div class="tile ink"><div class="s yellow q-tr"></div></div>
+      </div>
+
+      <svg class="waves" width="1200" height="192" viewBox="0 0 1200 192">
+        <defs>
+          <pattern id="a" width="128" height="64" patternUnits="userSpaceOnUse">
+            <rect width="64" height="64" fill="#141414" /><rect width="64" height="32" fill="#f4f1ea" />
+            <circle cx="32" cy="32" r="32" fill="#f4f1ea" />
+            <rect x="64" width="64" height="64" fill="#f4f1ea" /><rect x="64" y="32" width="64" height="32" fill="#141414" />
+            <circle cx="96" cy="32" r="32" fill="#141414" />
+          </pattern>
+          <pattern id="b" width="128" height="64" patternUnits="userSpaceOnUse" patternTransform="translate(64 0)">
+            <rect width="64" height="64" fill="#f4f1ea" /><rect width="64" height="32" fill="#141414" />
+            <circle cx="32" cy="32" r="32" fill="#141414" />
+            <rect x="64" width="64" height="64" fill="#141414" /><rect x="64" y="32" width="64" height="32" fill="#f4f1ea" />
+            <circle cx="96" cy="32" r="32" fill="#f4f1ea" />
+          </pattern>
+        </defs>
+        <rect width="1200" height="64" fill="url(#a)" />
+        <rect y="64" width="1200" height="64" fill="url(#b)" />
+        <rect y="128" width="1200" height="64" fill="url(#a)" />
+      </svg>
+    </div>
+  </body>
+</html>
