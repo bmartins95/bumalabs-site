@@ -1,0 +1,29 @@
+---
+// Device frame around a screenshot, so it reads as a product shot instead of
+// a crop: a browser window (with the app's address) or a phone. Styled by the
+// card that uses it (DatumCard), which owns the colours.
+interface Props {
+  device: "desktop" | "phone";
+  // Address shown in the browser bar, e.g. "datum.bumalabs.net".
+  url?: string;
+  class?: string;
+}
+
+const { device, url, class: className } = Astro.props;
+---
+
+<div class:list={["shot", device, className]}>
+  <div class="bar" aria-hidden="true">
+    {
+      device === "desktop" ? (
+        <>
+          <span class="dots"><span /><span /><span /></span>
+          <span class="url ltr">{url}</span>
+        </>
+      ) : (
+        <span class="notch" />
+      )
+    }
+  </div>
+  <div class="screen"><slot /></div>
+</div>
