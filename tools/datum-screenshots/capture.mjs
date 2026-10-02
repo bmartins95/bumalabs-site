@@ -38,18 +38,63 @@ const LOCALES = {
   ar: ["ar-SA", "USD"],
 };
 
+// Bottom gap left under a trimmed card, in CSS px.
+const TRIM_GAP = 32;
+
+// Page tweaks that only shape the picture (nothing is sent anywhere): long
+// lists are trimmed so each card ends inside the frame instead of being cut.
+const PREPARE = {
+  profit: (gap) => {
+    const section = document.querySelector(".section.active");
+    const list = section.querySelector(".assets-list-rows");
+    const card = [...section.children].find((child) => child.contains(list));
+    while (card.nextElementSibling) card.nextElementSibling.remove();
+    const rows = () => list.querySelectorAll(".assets-list-row--body");
+    while (card.getBoundingClientRect().bottom > innerHeight - gap && rows().length > 1) rows()[rows().length - 1].remove();
+  },
+  history: (gap) => {
+    const table = document.querySelector("tr.history-row").closest("table");
+    const card = table.parentElement;
+    const rows = () => table.querySelectorAll("tbody tr");
+    while (card.getBoundingClientRect().bottom > innerHeight - gap && rows().length > 1) rows()[rows().length - 1].remove();
+    // Never end on a date heading or an expanded detail row.
+    while (rows().length > 1 && !rows()[rows().length - 1].classList.contains("history-row")) rows()[rows().length - 1].remove();
+  },
+};
+
+// A phone status bar on top and a home-indicator strip under the tab bar, so
+// the app doesn't touch the top and bottom edges of the phone frame.
+const PHONE_CHROME_CSS = `
+  body { padding-top: 44px !important; padding-bottom: 22px !important; }
+  nav.tabbar { bottom: 22px !important; }
+  #shot-status, #shot-home { position: fixed; left: 0; right: 0; z-index: 2147483647; direction: ltr; }
+  #shot-status { top: 0; height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 26px 0 32px; background: #101013; color: #f4f4f5; font: 600 15px/1 -apple-system, "Inter", system-ui, sans-serif; }
+  #shot-status svg { display: block; }
+  #shot-status .icons { display: flex; gap: 6px; align-items: center; }
+  #shot-home { bottom: 0; height: 22px; background: #17171a; display: flex; align-items: center; justify-content: center; }
+  #shot-home::after { content: ""; width: 134px; height: 5px; border-radius: 3px; background: #f4f4f5; }
+`;
+const PHONE_STATUS_HTML = `<span>9:41</span><span class="icons">
+  <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#f4f4f5"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#f4f4f5"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#f4f4f5"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#f4f4f5"/></svg>
+  <svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1Zm0 3.2c1.2 0 2.3.4 3.2 1.2l1.1-1.1a6.3 6.3 0 0 0-8.6 0l1.1 1.1c.9-.8 2-1.2 3.2-1.2Zm0 3.1c.4 0 .7.1 1 .4L7.5 10 6.5 8.9c.3-.3.6-.4 1-.4Z" fill="#f4f4f5"/></svg>
+  <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#f4f4f5" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#f4f4f5"/><path d="M23 4v4c.8-.3 1.3-1 1.3-2s-.5-1.7-1.3-2Z" fill="#f4f4f5" opacity=".4"/></svg>
+</span>`;
+
 const SHOTS = [
   { name: "desktop-wallet", path: "/wallet", device: "desktop" },
   // Profit opens on its "over time" chart, the second tab.
-  { name: "desktop-profit", path: "/profit", device: "desktop", click: ".chart-switcher .chart-btn:nth-child(2)" },
-  { name: "desktop-history", path: "/history", device: "desktop" },
+  { name: "desktop-profit", path: "/profit", device: "desktop", click: ".chart-switcher .chart-btn:nth-child(2)", prepare: "profit" },
+  { name: "desktop-history", path: "/history", device: "desktop", prepare: "history" },
   { name: "phone-wallet", path: "/wallet", device: "phone" },
   { name: "phone-connections", path: "/connections", device: "phone" },
 ];
 
 const DEVICES = {
-  // 16:10 and 9:19.5, the slots the site reserves for them.
-  desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 },
+  // Desktop: 1376×836, which optimize.mjs pads by 32px on every side into a
+  // 1440×900 (16:10) image, so the app doesn't touch the browser frame.
+  // Phone: 9:19.5, the slot the site reserves for it.
+  desktop: { viewport: { width: 1376, height: 836 }, deviceScaleFactor: 2 },
   phone: { viewport: { width: 390, height: 845 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true },
 };
 
@@ -175,6 +220,16 @@ async function capture(browser, siteLocale) {
     await page.evaluate(() => document.fonts.ready);
     if (shot.click) await page.click(shot.click);
     await page.waitForTimeout(800);
+    if (shot.prepare) await page.evaluate(PREPARE[shot.prepare], TRIM_GAP);
+    if (shot.device === "phone") {
+      await page.addStyleTag({ content: PHONE_CHROME_CSS });
+      await page.evaluate((html) => {
+        const status = Object.assign(document.createElement("div"), { id: "shot-status", innerHTML: html });
+        const home = Object.assign(document.createElement("div"), { id: "shot-home" });
+        document.body.append(status, home);
+      }, PHONE_STATUS_HTML);
+    }
+    await page.waitForTimeout(200);
     if (!page.url().endsWith(shot.path)) throw new Error(`${siteLocale} ${shot.name}: ended on ${page.url()}`);
     await page.screenshot({ path: `${outDir}/${siteLocale}/${shot.name}.png` });
     await context.close();
