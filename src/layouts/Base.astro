@@ -6,6 +6,9 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
+// Same file the @font-face above points at (Vite emits it once). Preloading it
+// stops the headline from reflowing, and the hero from shifting, when it loads.
+import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import { getLocale, scriptOf, stringsFor } from "../i18n";
 import { alternateUrls, localeUrl } from "../config/site";
 
@@ -30,6 +33,7 @@ const ogImage = new URL("/og.png", pageUrl).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Buma Labs</title>
     <meta name="description" content={t.body} />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
