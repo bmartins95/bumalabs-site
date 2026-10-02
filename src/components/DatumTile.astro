@@ -52,10 +52,14 @@ const { label, variant, class: className } = Astro.props;
     background: var(--datum-orange);
   }
 
+  /* The label always sits outside the ring (on the dark corner), but contrast
+     checkers can't see a border-radius and measure it against the ring's teal;
+     its own dark background makes the real 7.6:1 contrast explicit. */
   .label {
     position: absolute;
     right: 8%;
     top: 6%;
+    background: var(--datum-bg);
     font-family: var(--font-mono);
     color: var(--datum-muted);
   }
