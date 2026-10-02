@@ -69,8 +69,8 @@ Short single-line messages (`feat: …`, `fix: …`), one commit per concern, no
 
 Both are generated, not hand-made, so they can be redone when Datum's UI changes.
 
-- `tools/datum-screenshots/capture.mjs` opens the live Datum front end (https://datum.bumalabs.net) with a **fictional** account: a fake Cognito session in `localStorage`, and every backend/Cognito request answered from `fixtures.mjs` — nothing reaches Datum's real API or user pool, and any other host is blocked. It captures 3 desktop (1440×900 @2x) and 2 phone (390×845 @3x) screens in all 10 locales (BRL for pt-BR, USD elsewhere).
-- `tools/datum-screenshots/optimize.mjs` turns them into the WebP sources in `src/assets/screenshots/<locale>/`; `DatumCard.astro` picks the page's locale and Astro emits AVIF/WebP variants at build time.
+- `tools/datum-screenshots/capture.mjs` opens the live Datum front end (https://datum.bumalabs.net) with a **fictional** account: a fake Cognito session in `localStorage`, and every backend/Cognito request answered from `fixtures.mjs` — nothing reaches Datum's real API or user pool, and any other host is blocked. It captures 3 desktop (1376×836 @2x) and 2 phone (390×845 @3x) screens in all 10 locales (BRL for pt-BR, USD elsewhere). Long lists (Profit's asset list, the History table) are trimmed so every card ends inside the picture, and phone shots get a status bar and a home indicator so the app doesn't touch the frame.
+- `tools/datum-screenshots/optimize.mjs` pads desktop shots by 32px of Datum's page background (→ 1440×900, 16:10) and turns everything into the WebP sources in `src/assets/screenshots/<locale>/`; `DatumCard.astro` picks the page's locale and Astro emits AVIF/WebP variants at build time.
 - `tools/og/og.html` → `public/og.png` (1200×630, language-neutral) via `tools/og/render.mjs`.
 
 ```bash
