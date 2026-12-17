@@ -51,7 +51,7 @@ docker run --rm -v "${PWD}:/app" -v bumalabs_site_nm:/app/node_modules -w /app -
 Same model as Datum, without stg:
 
 - PR to `develop` → `pr.yml` runs the `Test` check (required).
-- Merge to `develop` → `deploy-dev.yml`: test → register `infra/dev.yaml` with aws-infra → build and upload → https://dev.bumalabs.com.br (HTTP Basic Auth, credentials in SSM `/bumalabs-site/dev/BasicAuthUsername` + `BasicAuthPassword`).
+- Merge to `develop` → `deploy-dev.yml`, only while the repo variable `DEV_ENABLED` is `true` (off since 2026-12-17, when the dev stage was torn down; set it to `true` and push to `develop` to rebuild dev): test → register `infra/dev.yaml` with aws-infra → build and upload → https://dev.bumalabs.com.br (HTTP Basic Auth, credentials in SSM `/bumalabs-site/dev/BasicAuthUsername` + `BasicAuthPassword`).
 - Actions → **Promote to prod** → moves `master` to `develop` → `deploy-prod.yml`.
 - Actions → **Rollback prod** → moves `master` to an earlier sha.
 
