@@ -1,6 +1,7 @@
 name: Deploy dev
 
-# Runs automatically on every push to develop.
+# Runs on every push to develop, but only while the repo variable DEV_ENABLED is true. The dev stage is torn
+# down (Datum Item 56, 2026-12-17); set DEV_ENABLED to true and push to develop to bring dev.bumalabs.com.br back.
 
 on:
   push:
@@ -12,6 +13,7 @@ concurrency:
 
 jobs:
   test:
+    if: vars.DEV_ENABLED == 'true'
     uses: ./.github/workflows/test.yml
 
   register-dev:
